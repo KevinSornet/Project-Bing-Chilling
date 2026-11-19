@@ -1,4 +1,4 @@
-const DECKS={num:"Numbers",cal:"Days & Months",time:"Time Words",words:"Essential Words",sent:"Sentences",more:"Phrases 2",everyday:"Everyday Phrases",ask:"Questions"};
+const DECKS={num:"Numbers",cal:"Days & Months",time:"Time Words",words:"Essential Words",sent:"Sentences",more:"Phrases 2",everyday:"Everyday Phrases",ask:"Questions",biz:"Business",comm:"Basic Communication"};
 const D=[];
 function add(deck,hz,py,en,hk,ex){D.push({id:deck+":"+hz,deck,hz,py,en,hk,ex})}
 [["零","líng","0 · zero","Khong4"],["一","yī","1 · one","Tsit4 / Eit4"],["二","èr","2 · two","Nheng1N / Di4"],["三","sān","3 · three","Sah1N"],["四","sì","4 · four","Si4"],["五","wǔ","5 · five","Goh1N"],["六","liù","6 · six","Lak4"],["七","qī","7 · seven","Chit4"],["八","bā","8 · eight","Pue4"],["九","jiǔ","9 · nine","Kaw1"],["十","shí","10 · ten","Tsap4"],["十一","shíyī","11","Tsap4 It4"],["十二","shí'èr","12","Tsap4 Di4"],["十三","shísān","13","Tsap4 Sah1N"],["十四","shísì","14","Tsap4 Si4"],["十五","shíwǔ","15","Tsap4 Go1N"],["十六","shíliù","16","Tsap4 Lak4"],["十七","shíqī","17","Tsap4 Chit4"],["十八","shíbā","18","Tsap4 Pue4"],["十九","shíjiǔ","19","Tsap4 Kaw1"],["二十","èrshí","20",""],["二十一","èrshíyī","21","Di3 Tsap4 It4"]].forEach(r=>add("num",...r));
@@ -58,8 +58,46 @@ const QW=[
 ["多远","duō yuǎn","how far?","Dua3 Heng1",["从这里到机场有多远？","Cóng zhèlǐ dào jīchǎng yǒu duō yuǎn?","How far is it from here to the airport?","Tui1 Jia2 Kaw1 Hui1 Ki1 Tiu2 Dua3 Heng1?"]]];
 QW.forEach(([hz,py,en,hk,ex])=>add("ask",hz,py,en,hk,ex.slice(0,3)));
 
+/* Business words (Part I), each with its example sentence; reply sentences join the Sentences deck */
+[["办公室","bàngōngshì","office","Pan3 Kong1N Siak4",["你的办公室在哪里？","Nǐ de bàngōngshì zài nǎlǐ?","Where is your office?"]],
+["工作","gōngzuò","work, job","Kang1N Tsok4",["你的新工作怎么样？","Nǐ de xīn gōngzuò zěnme yàng?","How's your new job?"]],
+["公司","gōngsī","company","Kong1N Si1",["你在这家公司多久了？","Nǐ zài zhè jiā gōngsī duōjiǔ le?","How long have you been working at this company?"]],
+["上班","shàngbān","to go to work","Tsue1 Kang1",["你每天几点上班？","Nǐ měitiān jǐ diǎn shàngbān?","What time do you go to work every day?"]],
+["下班","xiàbān","to get off work","Ha3 Pan1N",["你每天几点下班？","Nǐ měitiān jǐ diǎn xiàbān?","What time do you get off work?"]],
+["加班","jiābān","to work overtime","Kah1 Pan1",["我很讨厌加班。","Wǒ hěn tǎoyàn jiābān.","I hate working overtime."]],
+["员工","yuángōng","employee","Guan3 Kang1N",["这家公司有三百个员工。","Zhè jiā gōngsī yǒu sānbǎi gè yuángōng.","This company has three hundred employees."]],
+["工资","gōngzī","salary","Kang1N Tsie2",["我很满意我的工资。","Wǒ hěn mǎnyì wǒ de gōngzī.","I'm very satisfied with my salary."]],
+["老板","lǎobǎn","boss","Thaw3 Keh1N",["他是我的老板。","Tā shì wǒ de lǎobǎn.","He is my boss."]],
+["客户","kèhù","client","Khe4 Ho1N",["林先生是我们公司的大客户。","Lín xiānsheng shì wǒmen gōngsī de dà kèhù.","Mr. Lin is a major client of our company."]],
+["同事","tóngshì","colleague","Tong3 Su4",["他是我的同事。","Tā shì wǒ de tóngshì.","He is my colleague."]]
+].forEach(r=>add("biz",...r));
+[["挺好的，只是有点忙。","Tǐng hǎo de, zhǐshì yǒudiǎn máng.","It's pretty good, just a little busy.","Bue3 Pai1, Ji2 Si3 Kha1 Bo3 Yieng2."],
+["不怎么样，我不喜欢我的新工作。","Bù zěnme yàng, wǒ bù xǐhuan wǒ de xīn gōngzuò.","Not that good, I don't like my new job.","Bo3 Tsu1N Ah1, Gua1 Bo3 Ai4 Gua2 Eh3 Sin1 Kang1N Tsok4."],
+["我在这家公司一年了。","Wǒ zài zhè jiā gōngsī yì nián le.","I have worked at this company for a year.","Gua1 Ti3 Tsi4 Kieng1N Kong1 Si1N Tsit4 Nih2 Lo4."],
+["我每天七点去上班。","Wǒ měitiān qī diǎn qù shàngbān.","I go to work at 7 every day.","Gua1 Tak4 Dit4 7 Tiam1 Khi1 Tsue1 Kang1N."],
+["我每天五点下班。","Wǒ měitiān wǔ diǎn xiàbān.","I get off work at 5 every day.","Gua1 Tak4 Dit4 Go3 Tiam1 Ha3 Pan1N."]
+].forEach(r=>add("sent",...r,null));
+/* Basic Communication 101 */
+[["好的","hǎo de","okay","Ho2 Seh4"],["米饭","mǐfàn","rice","Pheng4"],["面条","miàntiáo","noodles","Mi4"],
+["蔬菜","shūcài","vegetables","Tsai4"],["多少钱","duōshǎo qián","how much (money)?","Dua3 Tsi2"],["辣","là","spicy","Huang1N"],
+["洗手间","xǐshǒujiān","restroom","Sue2 Tsiu2 Kieng1 / Tse1 So1"],["酒店","jiǔdiàn","hotel","Tsiw2 Tiam4 / Di2 Sia1"],
+["手机","shǒujī","cellphone","Tsiw2 Ki1 / Tian3 Ueh4"],["电梯","diàntī","elevator","Tian3 Tuie1N"],["机场","jīchǎng","airport","Ki1 Tiu2"]
+].forEach(r=>add("comm",...r,null));
+
 /* Memory hooks for individual characters: [components, story] */
 const MN={
+"办":["力 + two dots","Strength 力 with sweat drops: handle, do. 办公室 = the room where you handle public 公 work."],
+"公":["八 + 厶","Dividing 八 what's private 厶: public, shared. 公司 = company."],"室":["宀 + 至","Under a roof 宀 where you arrive 至: room."],
+"工":["a tool","A carpenter's square: work."],"作":["亻 + 乍","A person 亻 suddenly 乍 busy: do, make. 工作 = job."],
+"司":["⺄ + 口","A mouth 口 giving orders: manage. 公司 = company."],"加":["力 + 口","Strength 力 plus a mouth 口 cheering: add. 加班 = add a shift."],
+"员":["口 + 贝","A mouth 口 earning shells 贝 (money): member, staff."],"资":["次 + 贝","Shells 贝 paid each time 次: funds. 工资 = salary."],
+"老":["old person","An old person bending with a cane: old."],"板":["木 + 反","A wooden 木 board. 老板 = boss."],
+"户":["door","One half of a door: household. 客户 = client."],"同":["冂 + 一 + 口","Mouths 口 under one roof: same, together."],
+"事":["hand + brush","A hand holding a tool: matter, job. 同事 = colleague (same job)."],"米":["grains","Grains of rice scattered around a stalk."],
+"饭":["饣 + 反","Food 饣: cooked rice, a meal."],"面":["face","A face framed in a square. Also 'noodles'."],"条":["夂 + 木","A long strip of wood 木: strip. 面条 = noodles."],
+"蔬":["艹 + 疏","A plant 艹: vegetable."],"菜":["艹 + 采","Plants 艹 you pick 采: vegetables, dish."],"辣":["辛 + 束","Bitter 辛 and bundled heat: spicy."],
+"洗":["氵 + 先","Water 氵 first 先: wash. 洗手间 = wash-hands room."],"酒":["氵 + 酉","Liquid 氵 in a wine jar 酉: alcohol."],
+"店":["广 + 占","A building 广 that takes up 占 a spot: shop. 酒店 = hotel."],"梯":["木 + 弟","Wooden 木 steps: ladder. 电梯 = electric ladder, elevator."],
 "谁":["讠 + 隹","Words 讠 called out to a bird 隹: who's there?"],"哪":["口 + 那","A mouth 口 asking about that 那: which one?"],
 "为":["four strokes","A hand at work: for, because of. 为什么 = for what? Why?"],"怎":["乍 + 心","A sudden 乍 feeling in the heart 心: how?"],
 "几":["two strokes","A small table: how many (a few)? 几点 = how many dots on the clock?"],"点":["占 + 灬","Fire dots 灬 under a mark: dot, o'clock."],
